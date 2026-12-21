@@ -1,0 +1,9 @@
+# Python / Virtual Env
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 忽略大容量的原始與輸出影片，避免 Repo 過肥
+videos/*.mp4
+videos/*.avi
