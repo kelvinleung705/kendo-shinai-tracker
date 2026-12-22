@@ -51,7 +51,11 @@ Frame-by-frame analysis of high-speed swings revealed a key limitation of **inde
 * At the **direction-reversal point** (top of *furikaburi*), the stale linear velocity of a lost `base` marker points slightly up/right even after the locked `tip` has already begun plunging down-left.
 * Left decoupled, the predicted `base` drifts tangent to the arc and can flatten the estimated blade angle enough to trigger a false `STRUCK` phase transition.
 
-**The Fix (v2.1 — Coupled Rigid-Body Estimation):**
+**The Fix (v3.0 and 3.05 — Coupled Rigid-Body Estimation):**
 Rather than letting both markers predict independently, missing-marker fallback now couples the two points using rigid-body geometry anchored to the detected marker:
 * Computes instantaneous angular change directly from the **visible marker's perpendicular displacement** ($\Delta\theta_t = \frac{d_\perp}{r}$).
 * Tracks blade segment length $L$ with EMA smoothing, damped length-change rate ($\dot{L}$), and safety clamping ($\pm 15\%$) to prevent HSV jitter from stretching or shrinking the shinai.
+* v3 and v3.05 are just a parameter change on the blade ratio (blade segment length : shinai tip-to -point-of-rotation length) that represent in a more accurate manner
+
+**Next Update (v3.5 - Dynamic blade ratio)**
+* Because the point of rotation differs in different stage, and different types of strike (Men (面), Kote (小手), Dō (胴)). Dynamic blade ratio is needed to better represent the movement alongside with a better Coupled Rigid-Body Estimation.
